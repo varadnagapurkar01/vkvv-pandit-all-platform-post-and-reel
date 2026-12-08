@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments & Secret Keys (CRITICAL)
+.env
+.env.*
+*.csv
+credentials.txt
+IPHONE_SHORTCUTS_AND_CREDENTIALS.txt
+client_secret*.json
+*.pickle
+drive_link.txt
+final_link.txt
+yt_link.txt
+
+# Runtime uploads, cache & vendored lambda packages
+lambda_1/package/
+lambda_2/package/
+uploaded_dashboard_images/
+temp_drive_images/
+optimized_images/
+temp_*
+
+# Logs
+*.log
+logs/
+
+# Build artifacts and packages
+*.zip
+dist/
+build/
+*.egg-info/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

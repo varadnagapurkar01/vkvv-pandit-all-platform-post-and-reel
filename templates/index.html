@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKVV Pandit | Master Studio & Automation</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            saffron: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309'
+            },
+            obsidian: {
+              950: '#070a12',
+              900: '#0c1220',
+              850: '#11182c',
+              800: '#162038',
+              700: '#1e2b4a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070a12; }
+    ::-webkit-scrollbar-thumb { background: #d97706; border-radius: 4px; }
+
+    .studio-card {
+      background: rgba(12, 18, 32, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 158, 11, 0.16);
+      transition: all 0.2s ease-in-out;
+    }
+    .studio-card:hover {
+      border-color: rgba(245, 158, 11, 0.35);
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(245, 158, 11, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-obsidian-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- ============================================================================== -->
+  <!-- TOP HEADER & BRANDING BAR -->
+  <!-- ============================================================================== -->
+  <header class="border-b border-amber-500/20 bg-obsidian-900/90 sticky top-0 z-50 backdrop-blur-md px-4 sm:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand Crest -->
+      <div class="flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 p-0.5 shadow-lg shadow-amber-500/25 flex items-center justify-center">
+          <div class="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center">
+            <span class="text-xl font-black text-amber-400">ॐ</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500">
+              VKVV PANDIT
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[10px] font-bold text-amber-400 uppercase tracking-wider">
+              Control Studio
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 font-medium">Single-Click Autonomous Multi-Platform Management</p>
+        </div>
+      </div>
+
+      <!-- Live Platform Pills -->
+      <div id="status-bar" class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-slate-400 flex items-center gap-1.5 text-xs">
+          <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Checking Platform APIs...
+        </span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============================================================================== -->
+  <!-- SPACIOUS ISOLATED NAVIGATION TABS -->
+  <!-- ============================================================================== -->
+  <nav class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 w-full">
+    <div class="flex flex-wrap border-b border-slate-800 gap-2 sm:gap-4">
+      
+      <button onclick="switchTab('reels')" id="tab-btn-reels" class="tab-btn pb-3.5 px-4 text-sm font-bold flex items-center gap-2.5 border-b-2 border-amber-500 text-amber-400 transition-all">
+        <i data-lucide="video" class="w-4 h-4"></i>
+        <span>Video & Reel Studio</span>
+      </button>
+
+      <button onclick="switchTab('poster')" id="tab-btn-poster" class="tab-btn pb-3.5 px-4 text-sm font-bold flex items-center gap-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+        <i data-lucide="image" class="w-4 h-4"></i>
+        <span>Multi-Platform Poster</span>
+      </button>
+
+      <button onclick="switchTab('stories')" id="tab-btn-stories" class="tab-btn pb-3.5 px-4 text-sm font-bold flex items-center gap-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+        <i data-lucide="aperture" class="w-4 h-4"></i>
+        <span>Stories Studio</span>
+      </button>
+
+      <button onclick="switchTab('inbox')" id="tab-btn-inbox" class="tab-btn pb-3.5 px-4 text-sm font-bold flex items-center gap-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+        <i data-lucide="inbox" class="w-4 h-4"></i>
+        <span>Inquiry & Email Radar</span>
+      </button>
+
+      <button onclick="switchTab('logs')" id="tab-btn-logs" class="tab-btn pb-3.5 px-4 text-sm font-bold flex items-center gap-2.5 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+        <i data-lucide="terminal" class="w-4 h-4"></i>
+        <span>Live Engine Logs</span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- ============================================================================== -->
+  <!-- MAIN ISOLATED VIEW CONTAINERS -->
+  <!-- ============================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-8 flex-1 w-full">
+
+    <!-- ========================================================================== -->
+    <!-- TAB 1: 📹 VIDEO & REEL STUDIO (ISOLATED & SPACIOUS) -->
+    <!-- ========================================================================== -->
+    <section id="tab-reels" class="space-y-8">
+      
+      <!-- Top Overview Banner -->
+      <div class="border-b border-slate-800/80 pb-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+            <i data-lucide="clapperboard" class="w-5 h-5 text-amber-400"></i> Video & Reel Automation Studio
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Google Drive ➔ AWS S3 ➔ Gemini AI ऑडिओ ॲनालिसिस ➔ YouTube Shorts, Instagram Reels & Facebook Reels.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400 font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Pipeline Ready
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Card A: ⚡ AI Reels Auto-Pipeline -->
+        <div class="studio-card rounded-2xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-wider border border-amber-500/25 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 1-Click Autonomous
+              </span>
+              <span class="text-xs text-slate-400 font-mono">Folder: 'AI reels'</span>
+            </div>
+
+            <h3 class="text-xl font-black text-slate-100 flex items-center gap-2.5">
+              <i data-lucide="cpu" class="w-6 h-6 text-amber-400"></i> AI Reel Auto-Publisher
+            </h3>
+
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Google Drive च्या <b>'AI reels'</b> फोल्डरमधील पुढील व्हिडिओ आपोआप S3 वर आणतो, ऑडिओचे सखोल ॲनालिसिस करून धार्मिक व आकर्षक कॅप्शन्स तयार करतो आणि सर्व तिन्ही व्हिडिओ प्लॅटफॉर्म्सवर एकाच वेळी पोस्ट करतो.
+            </p>
+
+            <div class="p-4 rounded-xl bg-obsidian-900/60 border border-slate-800 space-y-2 text-xs text-slate-400">
+              <div class="flex items-center gap-2 text-slate-300">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                <span>Drive ते S3 स्वयंचलित सिंक्रोनायझेशन</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-300">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                <span>YouTube Shorts + Instagram + Facebook Reels</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-300">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                <span>पोस्ट झाल्यानंतर S3 क्लीनअप</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80">
+            <button onclick="triggerAiReel()" id="btn-ai-reel" class="w-full py-4 px-6 rounded-xl font-black text-sm tracking-wider bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:to-amber-500 text-black shadow-xl shadow-amber-500/25 transition-all flex items-center justify-center gap-2.5 group">
+              <i data-lucide="rocket" class="w-5 h-5 transition-transform group-hover:scale-125"></i>
+              <span>LAUNCH AI REEL PIPELINE NOW</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card B: 🎬 Manual / Edited Reels Dispatch -->
+        <div class="studio-card rounded-2xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 text-xs font-bold uppercase tracking-wider border border-sky-500/25 flex items-center gap-1.5">
+                <i data-lucide="film" class="w-3.5 h-3.5"></i> Custom Ritual Reels
+              </span>
+              <span class="text-xs text-slate-400 font-mono">Folder: 'Manual reels'</span>
+            </div>
+
+            <h3 class="text-xl font-black text-slate-100 flex items-center gap-2.5">
+              <i data-lucide="clapperboard" class="w-6 h-6 text-sky-400"></i> Manual Reel Auto-Publisher
+            </h3>
+
+            <!-- Form Controls -->
+            <div class="space-y-4 pt-1">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">विधी / रील्स प्रकार निवडा:</label>
+                <select id="manual-category" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-amber-500 font-medium">
+                  <option value="Laghurudra / Rudra Abhishekam">Laghurudra / Rudra Abhishekam (लघुरुद्र विधी)</option>
+                  <option value="Rudra Puja">Rudra Puja (रुद्र पूजा दर्शन)</option>
+                  <option value="Ganpati Bappa / Utsav">Ganpati Bappa / Utsav (श्री गणपती उत्सव)</option>
+                  <option value="Navchandi / Havan">Navchandi / Havan (नवचंडी महायज्ञ)</option>
+                  <option value="Vastu Shanti Puja">Vastu Shanti Puja (गृहप्रवेश वास्तुशांती)</option>
+                  <option value="General Spiritual Devotion">General Spiritual Devotion</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">विशेष संदर्भ (Optional Custom Context):</label>
+                <input id="manual-context" type="text" placeholder="उदा. आजचा महाअभिषेक, श्री काळभैरव दर्शन, पुणे..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80">
+            <button onclick="triggerManualReel()" id="btn-manual-reel" class="w-full py-4 px-6 rounded-xl font-black text-sm tracking-wider bg-gradient-to-r from-sky-500 via-sky-600 to-blue-700 hover:from-sky-400 hover:to-sky-600 text-white shadow-xl shadow-sky-500/25 transition-all flex items-center justify-center gap-2.5 group">
+              <i data-lucide="play" class="w-5 h-5 transition-transform group-hover:scale-125"></i>
+              <span>LAUNCH MANUAL REEL PIPELINE NOW</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================== -->
+    <!-- TAB 2: 📸 MULTI-PLATFORM POSTER (ISOLATED & SPACIOUS) -->
+    <!-- ========================================================================== -->
+    <section id="tab-poster" class="hidden space-y-8">
+      
+      <!-- Top Overview Banner -->
+      <div class="border-b border-slate-800/80 pb-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+            <i data-lucide="images" class="w-5 h-5 text-amber-400"></i> Multi-Platform Photo & Carousel Studio
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            फोटो निवडा ➔ प्लॅटफॉर्म्स निवडा ➔ Gemini AI कॅप्शन्स तयार करा ➔ एका क्लिकमध्ये सर्वत्र पब्लिश करा.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="switchImageSource('local')" id="btn-src-local" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30">
+            Local Upload
+          </button>
+          <button onclick="switchImageSource('drive')" id="btn-src-drive" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-slate-800 text-slate-400 hover:text-slate-200">
+            Google Drive Photos
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Left 7 Cols: Image Picker & Platform Selector -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- 1. Image Dropzone / Drive Grid -->
+          <div class="studio-card rounded-2xl p-6 space-y-4">
+            <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider">
+              <i data-lucide="image" class="w-4 h-4"></i> १. फोटो निवडा (Single Image किंवा Carousel)
+            </h3>
+
+            <!-- Local Upload Zone -->
+            <div id="source-local-container">
+              <div id="drop-zone" onclick="document.getElementById('file-input').click()" class="border-2 border-dashed border-slate-700 hover:border-amber-500 rounded-2xl p-8 text-center cursor-pointer transition-all bg-obsidian-950/60 flex flex-col items-center justify-center space-y-2">
+                <input type="file" id="file-input" multiple accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+                <div class="w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-400">
+                  <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                </div>
+                <p class="text-sm font-bold text-slate-200">फोटो येथे ड्रॅग-अँड-ड्रॉप करा किंवा ब्राउझ करा</p>
+                <p class="text-xs text-slate-500">PNG, JPG, WEBP • एकाच वेळी अनेक फोटो निवडू शकता</p>
+              </div>
+            </div>
+
+            <!-- Google Drive Photos Browser -->
+            <div id="source-drive-container" class="hidden space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">Google Drive फोल्डरमधील फोटो (क्लिक करून सिलेक्ट करा):</span>
+                <button onclick="loadDrivePhotos()" class="text-amber-400 hover:underline flex items-center gap-1 font-bold">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> रिफ्रेश
+                </button>
+              </div>
+              <div id="drive-photos-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-3 max-h-56 overflow-y-auto p-2 bg-obsidian-950/60 rounded-xl border border-slate-800">
+                <p class="text-xs text-slate-500 col-span-full py-8 text-center">Drive फोटो लोड करण्यासाठी 'रिफ्रेश' दाबा...</p>
+              </div>
+            </div>
+
+            <!-- Selected Tray -->
+            <div id="selected-tray-wrapper" class="hidden pt-3 border-t border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-300">
+                <span>निवडलेले फोटो (<span id="selected-count" class="text-amber-400">0</span>):</span>
+                <button onclick="clearSelectedImages()" class="text-red-400 text-xs hover:underline">Clear All</button>
+              </div>
+              <div id="selected-tray" class="flex flex-wrap gap-2.5 max-h-28 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- 2. Target Platforms Selection -->
+          <div class="studio-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider">
+                <i data-lucide="share-2" class="w-4 h-4"></i> २. कोणत्या प्लॅटफॉर्म्सवर पोस्ट करायचे?
+              </h3>
+              <button onclick="toggleAllPlatforms()" id="btn-toggle-all" class="text-xs font-bold px-3 py-1 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:bg-amber-500/30">
+                [✓] Deselect All
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              
+              <label class="p-3.5 rounded-xl border border-slate-800 bg-obsidian-950/70 hover:border-pink-500/50 flex items-center space-x-3 cursor-pointer transition-all">
+                <input type="checkbox" value="instagram" checked class="plat-cb w-4 h-4 rounded text-pink-500 accent-pink-500">
+                <span class="text-sm font-bold text-slate-200">Instagram</span>
+              </label>
+
+              <label class="p-3.5 rounded-xl border border-slate-800 bg-obsidian-950/70 hover:border-blue-500/50 flex items-center space-x-3 cursor-pointer transition-all">
+                <input type="checkbox" value="facebook" checked class="plat-cb w-4 h-4 rounded text-blue-500 accent-blue-500">
+                <span class="text-sm font-bold text-slate-200">Facebook Page</span>
+              </label>
+
+              <label class="p-3.5 rounded-xl border border-slate-800 bg-obsidian-950/70 hover:border-sky-500/50 flex items-center space-x-3 cursor-pointer transition-all">
+                <input type="checkbox" value="linkedin" checked class="plat-cb w-4 h-4 rounded text-sky-500 accent-sky-500">
+                <span class="text-sm font-bold text-slate-200">LinkedIn</span>
+              </label>
+
+              <label class="p-3.5 rounded-xl border border-slate-800 bg-obsidian-950/70 hover:border-slate-400 flex items-center space-x-3 cursor-pointer transition-all">
+                <input type="checkbox" value="x" checked class="plat-cb w-4 h-4 rounded text-white accent-slate-400">
+                <span class="text-sm font-bold text-slate-200">X (Twitter)</span>
+              </label>
+
+              <label class="p-3.5 rounded-xl border border-slate-800 bg-obsidian-950/70 hover:border-purple-500/50 flex items-center space-x-3 cursor-pointer transition-all">
+                <input type="checkbox" value="threads" checked class="plat-cb w-4 h-4 rounded text-purple-500 accent-purple-500">
+                <span class="text-sm font-bold text-slate-200">Threads</span>
+              </label>
+
+              <label class="p-3.5 rounded-xl border border-slate-800 bg-obsidian-950/70 hover:border-red-500/50 flex items-center space-x-3 cursor-pointer transition-all">
+                <input type="checkbox" value="pinterest" checked class="plat-cb w-4 h-4 rounded text-red-500 accent-red-500">
+                <span class="text-sm font-bold text-slate-200">Pinterest</span>
+              </label>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 5 Cols: Context & Publish Deck -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <div class="studio-card rounded-2xl p-6 space-y-5">
+            <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider border-b border-slate-800 pb-3">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> ३. संदर्भ व पब्लिशिंग
+            </h3>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">विशेष संदर्भ (Context for Gemini AI):</label>
+              <textarea id="post-context" rows="4" placeholder="उदा. आज श्री महालक्ष्मी पूजन संपन्न. भक्तांसाठी विशेष आशीर्वाद संदेश..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-200 focus:outline-none focus:border-amber-500 leading-relaxed"></textarea>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <button onclick="previewCaptions()" id="btn-preview-captions" class="w-full py-3 px-4 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/20 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="wand-2" class="w-4 h-4"></i>
+                <span>PREVIEW GEMINI AI CAPTIONS</span>
+              </button>
+
+              <button onclick="publishMultiPost()" id="btn-publish-now" class="w-full py-4 px-6 rounded-xl font-black text-sm tracking-wider bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:to-amber-500 text-black shadow-xl shadow-amber-500/25 transition-all flex items-center justify-center gap-2.5 group">
+                <i data-lucide="send" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i>
+                <span>PUBLISH SELECTED PLATFORMS NOW</span>
+              </button>
+            </div>
+
+            <!-- Captions Preview Box -->
+            <div id="captions-preview-card" class="bg-obsidian-950/80 rounded-xl p-4 border border-amber-500/30 space-y-3 hidden max-h-64 overflow-y-auto">
+              <div class="flex items-center justify-between text-xs text-amber-400 font-bold border-b border-slate-800 pb-2">
+                <span>✨ Generated AI Captions Preview:</span>
+                <button onclick="document.getElementById('captions-preview-card').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+              </div>
+              <div id="captions-content" class="text-xs text-slate-300 space-y-2.5"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================== -->
+    <!-- TAB: 📸 STORIES STUDIO (INSTAGRAM & FACEBOOK STORIES - PHOTO & REEL) -->
+    <!-- ========================================================================== -->
+    <section id="tab-stories" class="hidden space-y-8">
+
+      <!-- Top Overview Banner -->
+      <div class="border-b border-slate-800/80 pb-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+            <i data-lucide="aperture" class="w-5 h-5 text-pink-400"></i> Stories Studio (Photo &amp; Reel Stories)
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            फोटो (Post) किंवा रील (Video) निवडा ➔ प्लॅटफॉर्म्स निवडा ➔ एका क्लिकमध्ये Instagram आणि Facebook वर Story ठेवा.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="switchStorySource('local')" id="btn-story-src-local" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30">
+            Local Photo / Reel
+          </button>
+          <button onclick="switchStorySource('drive')" id="btn-story-src-drive" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-slate-800 text-slate-400 hover:text-slate-200">
+            Google Drive Media
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Left 7 Cols: Media Picker & Story Platforms -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- 1. Story Media Dropzone / Drive Browser -->
+          <div class="studio-card rounded-2xl p-6 space-y-4">
+            <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider">
+              <i data-lucide="clapperboard" class="w-4 h-4"></i> १. स्टोरीसाठी Photo किंवा Reel (Video) निवडा
+            </h3>
+
+            <!-- Local Upload Zone -->
+            <div id="story-source-local">
+              <div id="story-drop-zone" onclick="document.getElementById('story-file-input').click()" class="border-2 border-dashed border-slate-700 hover:border-pink-500 rounded-2xl p-8 text-center cursor-pointer transition-all bg-obsidian-950/60 flex flex-col items-center justify-center space-y-2">
+                <input type="file" id="story-file-input" multiple accept="image/*,video/*" class="hidden" onchange="handleStoryFileSelect(event)">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500/20 to-amber-500/20 flex items-center justify-center text-pink-400 border border-pink-500/30">
+                  <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                </div>
+                <p class="text-sm font-bold text-slate-200">Photo किंवा Reel येथे ड्रॅग-अँड-ड्रॉप करा किंवा क्लिक करा</p>
+                <p class="text-xs text-slate-500">Images (JPG, PNG, WEBP) • Videos / Reels (MP4, MOV)</p>
+              </div>
+            </div>
+
+            <!-- Google Drive Media Browser -->
+            <div id="story-source-drive" class="hidden space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="filterStoryDrive('all')" id="story-filter-all" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30 font-bold">All</button>
+                  <button onclick="filterStoryDrive('image')" id="story-filter-image" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 font-bold">Photos</button>
+                  <button onclick="filterStoryDrive('video')" id="story-filter-video" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 font-bold">Reels / Videos</button>
+                </div>
+                <button onclick="loadStoryDriveMedia()" class="text-amber-400 hover:underline flex items-center gap-1 font-bold">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> रिफ्रेश
+                </button>
+              </div>
+              <div id="story-drive-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 max-h-60 overflow-y-auto p-2 bg-obsidian-950/60 rounded-xl border border-slate-800">
+                <p class="text-xs text-slate-500 col-span-full py-8 text-center">Drive मधून फोटो किंवा रील्स लोड करण्यासाठी 'रिफ्रेश' दाबा...</p>
+              </div>
+            </div>
+
+            <!-- Selected Story Queue -->
+            <div id="story-tray-wrapper" class="hidden pt-3 border-t border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-300">
+                <span>निवडलेल्या Story Slides (<span id="story-selected-count" class="text-pink-400">0</span>):</span>
+                <button onclick="clearSelectedStories()" class="text-red-400 text-xs hover:underline">Clear All</button>
+              </div>
+              <div id="story-selected-tray" class="flex flex-wrap gap-2.5 max-h-28 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- 2. Story Platforms Selection -->
+          <div class="studio-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider">
+                <i data-lucide="share-2" class="w-4 h-4"></i> २. कोणत्या प्लॅटफॉर्म्सवर Story ठेवायची?
+              </h3>
+              <button onclick="toggleAllStoryPlatforms()" id="btn-story-toggle-all" class="text-xs font-bold px-3 py-1 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:bg-amber-500/30">
+                [✓] Deselect All
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <label class="p-4 rounded-xl border border-slate-800 bg-obsidian-950/70 hover:border-pink-500/50 flex items-center justify-between cursor-pointer transition-all">
+                <div class="flex items-center space-x-3">
+                  <input type="checkbox" value="instagram" checked class="story-plat-cb w-4 h-4 rounded accent-pink-500">
+                  <div>
+                    <span class="text-sm font-bold text-slate-200 block">Instagram Story</span>
+                    <span class="text-[11px] text-slate-400">24 तासांची Photo किंवा Reel Story</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Ready</span>
+              </label>
+
+              <label class="p-4 rounded-xl border border-slate-800 bg-obsidian-950/70 hover:border-blue-500/50 flex items-center justify-between cursor-pointer transition-all">
+                <div class="flex items-center space-x-3">
+                  <input type="checkbox" value="facebook" checked class="story-plat-cb w-4 h-4 rounded accent-blue-500">
+                  <div>
+                    <span class="text-sm font-bold text-slate-200 block">Facebook Page Story</span>
+                    <span class="text-[11px] text-slate-400">पेजवरील Photo किंवा Video Story</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Ready</span>
+              </label>
+            </div>
+
+            <div class="p-3 rounded-xl bg-obsidian-900/70 border border-slate-800/80 text-[11px] text-slate-400 flex items-start gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span>YouTube (YouTube ने Stories फीचर बंद केले आहे), Threads, X आणि LinkedIn वर Story API नसल्याने रील्ससाठी <b>Video &amp; Reel Studio</b> आणि पोस्टसाठी <b>Multi-Platform Poster</b> वापरा.</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 5 Cols: Vertical 9:16 Preview & 1-Click Publish -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="studio-card rounded-2xl p-6 space-y-5">
+            <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider border-b border-slate-800 pb-3">
+              <i data-lucide="smartphone" class="w-4 h-4"></i> ३. Story प्रिव्ह्यू व पब्लिश
+            </h3>
+
+            <!-- Vertical Story Frame Preview -->
+            <div class="flex justify-center">
+              <div class="w-48 h-80 rounded-3xl border-2 border-slate-700 bg-obsidian-950 overflow-hidden relative flex items-center justify-center shadow-2xl">
+                <div class="absolute top-2 left-3 right-3 flex gap-1 z-10">
+                  <div class="h-1 flex-1 rounded-full bg-white/60"></div>
+                </div>
+                <div id="story-preview-stage" class="w-full h-full flex flex-col items-center justify-center text-center p-4 text-slate-500">
+                  <i data-lucide="aperture" class="w-8 h-8 mb-2 text-slate-600"></i>
+                  <span class="text-[11px]">येथे Story प्रिव्ह्यू दिसेल</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="publishStoryNow()" id="btn-story-publish" class="w-full py-4 px-6 rounded-xl font-black text-sm tracking-wider bg-gradient-to-r from-pink-500 via-amber-500 to-amber-600 hover:from-pink-400 hover:to-amber-500 text-black shadow-xl shadow-pink-500/20 transition-all flex items-center justify-center gap-2.5 group cursor-pointer">
+              <i data-lucide="sparkles" class="w-5 h-5 transition-transform group-hover:scale-125"></i>
+              <span>PUBLISH STORY NOW</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================== -->
+    <!-- TAB 3: 📬 INQUIRY & EMAIL RADAR (ISOLATED & SPACIOUS) -->
+    <!-- ========================================================================== -->
+    <section id="tab-inbox" class="hidden space-y-6">
+      
+      <!-- Top Overview Banner -->
+      <div class="border-b border-slate-800/80 pb-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+            <i data-lucide="inbox" class="w-5 h-5 text-amber-400"></i> Unified Inquiry & Customer Interaction Radar
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Gmail (vkvvpandit@gmail.com), Instagram आणि Facebook वरील सर्व नवीन पूजा विचारणा, बुकिंग व कमेंट्स एकाच ठिकाणी.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="email-status-pill" class="text-xs px-3 py-1 rounded-full font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Gmail: vkvvpandit@gmail.com</span>
+          </span>
+          <button onclick="scanInquiries()" id="btn-scan-inbox" class="py-2.5 px-5 rounded-xl font-bold text-xs bg-amber-500 hover:bg-amber-400 text-black transition-all flex items-center gap-2 shadow-lg shadow-amber-500/20">
+            <i data-lucide="radar" class="w-4 h-4"></i> Scan Inquiries Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Feed Container -->
+      <div class="studio-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">
+            नवीन विचारणा व संदेश (Live Feed): <span id="inquiry-count" class="text-amber-400 ml-1">0 Items</span>
+          </span>
+          <span class="text-xs text-slate-500">Spam व प्रमोशनल ईमेल्स आपोआप फिल्टर होतात</span>
+        </div>
+
+        <div id="inbox-list" class="space-y-3 min-h-[350px]">
+          <div class="p-16 text-center text-slate-500 text-sm flex flex-col items-center justify-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-slate-800/80 flex items-center justify-center text-slate-400">
+              <i data-lucide="mail-search" class="w-6 h-6"></i>
+            </div>
+            <p>Gmail, Instagram व Facebook वरील नवीन चौकशी तपासण्यासाठी <b>'Scan Inquiries Now'</b> वर क्लिक करा.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================================== -->
+    <!-- TAB 4: 🖥️ LIVE ENGINE LOGS (ISOLATED & SPACIOUS) -->
+    <!-- ========================================================================== -->
+    <section id="tab-logs" class="hidden space-y-6">
+      
+      <div class="border-b border-slate-800/80 pb-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2 font-mono">
+            <i data-lucide="terminal" class="w-5 h-5 text-amber-400"></i> Live Console Stream & Engine Telemetry
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">सर्व बॅकएंड प्रोसेस, API कॉल्स व स्टेटसचे रिअल-टाइम लॉग्स.</p>
+        </div>
+        <button onclick="clearLogs()" class="px-3.5 py-1.5 rounded-lg font-bold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+          Clear Logs
+        </button>
+      </div>
+
+      <div class="studio-card rounded-2xl p-5">
+        <div id="logs-container" class="bg-obsidian-950 rounded-xl p-5 font-mono text-xs text-slate-300 space-y-1.5 h-[500px] overflow-y-auto border border-slate-800/80 leading-relaxed">
+          <div class="text-slate-500">[System] VKVV Pandit Mission Control Engine ready.</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FLOATING LIVE EXECUTION BADGE -->
+    <div id="live-progress-badge" class="fixed bottom-8 right-8 studio-card rounded-2xl p-4 shadow-2xl border border-amber-500/50 hidden z-50 flex items-center space-x-3.5 max-w-sm">
+      <i data-lucide="loader" class="w-6 h-6 text-amber-400 animate-spin"></i>
+      <div>
+        <p id="progress-task-name" class="text-xs font-black text-amber-400 uppercase tracking-wider">Running Task...</p>
+        <p class="text-xs text-slate-300">Operations executing cleanly in background.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================================== -->
+  <!-- FOOTER -->
+  <!-- ============================================================================== -->
+  <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+    VKVV Pandit Automation Studio • Autonomous Engine 2026
+  </footer>
+
+  <!-- ============================================================================== -->
+  <!-- SCRIPT ENGINE -->
+  <!-- ============================================================================== -->
+  <script>
+    lucide.createIcons();
+
+    let selectedLocalPaths = [];
+    let selectedDriveFiles = [];
+
+    // --- TAB SWITCHING (ISOLATED PAGES) ---
+    function switchTab(tabId) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('border-amber-500', 'text-amber-400');
+        btn.classList.add('border-transparent', 'text-slate-400');
+      });
+
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      activeBtn.classList.remove('border-transparent', 'text-slate-400');
+      activeBtn.classList.add('border-amber-500', 'text-amber-400');
+    }
+
+    // --- REFRESH API STATUS ---
+
+    function renderPill(name, ok) {
+      const color = ok ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-rose-400 border-rose-500/30 bg-rose-500/10';
+      const dot = ok ? 'bg-emerald-400' : 'bg-rose-500 animate-pulse';
+      const statusText = ok ? '' : ' <span class="text-[9px] opacity-80">(Expired)</span>';
+      return `<span class="px-2.5 py-0.5 rounded-full border ${color} flex items-center gap-1.5 text-xs"><span class="w-1.5 h-1.5 rounded-full ${dot}"></span>${name}${statusText}</span>`;
+    }
+
+    async function refreshStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+        if (data.success) {
+          const s = data.status;
+          const bar = document.getElementById('status-bar');
+          bar.innerHTML = `
+            ${renderPill('Instagram', s.instagram)}
+            ${renderPill('Facebook', s.facebook)}
+            ${renderPill('LinkedIn', s.linkedin)}
+            ${renderPill('X (Twitter)', s.x_twitter)}
+            ${renderPill('Threads', s.threads)}
+            ${renderPill('Pinterest', s.pinterest)}
+            ${renderPill('S3', s.aws_s3)}
+            ${renderPill('Gemini AI', s.gemini_ai)}
+            ${renderPill('YouTube', s.youtube)}
+          `;
+
+          // Handle platform checkboxes if token is expired
+          if (!s.linkedin) {
+            const cb = document.querySelector('input[value="linkedin"]');
+            if (cb) {
+              cb.checked = false;
+              const parent = cb.closest('label');
+              if (parent && !parent.querySelector('.reauth-badge')) {
+                const badge = document.createElement('span');
+                badge.className = 'reauth-badge text-[10px] text-rose-400 bg-rose-500/20 border border-rose-500/30 px-1.5 py-0.5 rounded ml-auto font-bold';
+                badge.innerText = 'Token Expired';
+                parent.appendChild(badge);
+              }
+            }
+          }
+
+          if (!s.pinterest) {
+            const cb = document.querySelector('input[value="pinterest"]');
+            if (cb) {
+              cb.checked = false;
+              const parent = cb.closest('label');
+              if (parent && !parent.querySelector('.reauth-badge')) {
+                const badge = document.createElement('span');
+                badge.className = 'reauth-badge text-[10px] text-rose-400 bg-rose-500/20 border border-rose-500/30 px-1.5 py-0.5 rounded ml-auto font-bold';
+                badge.innerText = 'Token Expired';
+                parent.appendChild(badge);
+              }
+            }
+          }
+
+          lucide.createIcons();
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    // --- AI REEL DISPATCH ---
+    async function triggerAiReel() {
+      if (!confirm("Start AI Reel Pipeline? It will pull from Drive 'AI reels' folder, analyze with Gemini, and post to YouTube, Instagram, and Facebook.")) return;
+      try {
+        const res = await fetch('/api/reels/ai', { method: 'POST' });
+        const data = await res.json();
+        alert(data.message || data.error);
+        switchTab('logs');
+      } catch (e) { alert(e); }
+    }
+
+    // --- MANUAL REEL DISPATCH ---
+    async function triggerManualReel() {
+      const cat = document.getElementById('manual-category').value;
+      const ctx = document.getElementById('manual-context').value;
+      if (!confirm(`Start Manual Reel Pipeline for "${cat}"?`)) return;
+      try {
+        const res = await fetch('/api/reels/manual', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ category: cat, custom_context: ctx })
+        });
+        const data = await res.json();
+        alert(data.message || data.error);
+        switchTab('logs');
+      } catch (e) { alert(e); }
+    }
+
+    // --- IMAGE SOURCE SWITCHING ---
+    function switchImageSource(src) {
+      if (src === 'local') {
+        document.getElementById('source-local-container').classList.remove('hidden');
+        document.getElementById('source-drive-container').classList.add('hidden');
+        document.getElementById('btn-src-local').className = "px-3 py-1.5 rounded-xl font-bold text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30";
+        document.getElementById('btn-src-drive').className = "px-3 py-1.5 rounded-xl font-bold text-xs bg-slate-800 text-slate-400 hover:text-slate-200";
+      } else {
+        document.getElementById('source-local-container').classList.add('hidden');
+        document.getElementById('source-drive-container').classList.remove('hidden');
+        document.getElementById('btn-src-drive').className = "px-3 py-1.5 rounded-xl font-bold text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30";
+        document.getElementById('btn-src-local').className = "px-3 py-1.5 rounded-xl font-bold text-xs bg-slate-800 text-slate-400 hover:text-slate-200";
+        loadDrivePhotos();
+      }
+    }
+
+    // --- LOCAL FILE UPLOAD ---
+    async function handleFileSelect(event) {
+      const files = event.target.files;
+      for (let f of files) {
+        const fd = new FormData();
+        fd.append('file', f);
+        const res = await fetch('/api/post/upload', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data.success) {
+          selectedLocalPaths.push(data.file_path);
+          addTrayItem(data.preview_url, data.file_name, () => {
+            selectedLocalPaths = selectedLocalPaths.filter(p => p !== data.file_path);
+          });
+        }
+      }
+      updateTrayVisibility();
+    }
+
+    // --- DRIVE PHOTOS BROWSER ---
+    async function loadDrivePhotos() {
+      const grid = document.getElementById('drive-photos-grid');
+      grid.innerHTML = '<p class="text-xs text-slate-500 col-span-full py-6 text-center">Drive मधील फोटो लोड होत आहेत...</p>';
+      try {
+        const res = await fetch('/api/drive/photos');
+        const data = await res.json();
+        if (data.success && data.photos.length) {
+          grid.innerHTML = '';
+          data.photos.forEach(p => {
+            const el = document.createElement('div');
+            el.className = "cursor-pointer rounded-xl border border-slate-700 overflow-hidden hover:border-amber-400 p-1 bg-obsidian-900";
+            el.innerHTML = `
+              <div class="h-16 bg-slate-800 rounded-lg flex items-center justify-center overflow-hidden">
+                ${p.thumbnailLink ? `<img src="${p.thumbnailLink}" class="w-full h-full object-cover">` : `<i data-lucide="image" class="w-5 h-5 text-slate-500"></i>`}
+              </div>
+              <p class="text-[10px] truncate text-slate-300 mt-1">${p.name}</p>
+            `;
+            el.onclick = () => {
+              selectedDriveFiles.push({ id: p.id, name: p.name });
+              addTrayItem(p.thumbnailLink || '', p.name, () => {
+                selectedDriveFiles = selectedDriveFiles.filter(item => item.id !== p.id);
+              });
+              updateTrayVisibility();
+            };
+            grid.appendChild(el);
+          });
+          lucide.createIcons();
+        } else {
+          grid.innerHTML = '<p class="text-xs text-slate-500 col-span-full py-6 text-center">Drive फोल्डरमध्ये कोणतेही फोटो सापडले नाहीत.</p>';
+        }
+      } catch (e) {
+        grid.innerHTML = `<p class="text-xs text-red-400 col-span-full py-6 text-center">${e}</p>`;
+      }
+    }
+
+    // --- TRAY HELPERS ---
+    function addTrayItem(previewUrl, label, onRemove) {
+      const tray = document.getElementById('selected-tray');
+      const item = document.createElement('div');
+      item.className = "flex items-center gap-2 bg-slate-800 border border-slate-700 px-2.5 py-1.5 rounded-lg text-xs text-slate-200";
+      item.innerHTML = `
+        ${previewUrl ? `<img src="${previewUrl}" class="w-5 h-5 rounded object-cover">` : `<i data-lucide="file" class="w-4 h-4 text-amber-400"></i>`}
+        <span class="max-w-[100px] truncate">${label}</span>
+        <button class="text-slate-400 hover:text-red-400 font-bold ml-1">✕</button>
+      `;
+      item.querySelector('button').onclick = () => {
+        onRemove();
+        item.remove();
+        updateTrayVisibility();
+      };
+      tray.appendChild(item);
+      lucide.createIcons();
+      updateTrayVisibility();
+    }
+
+    function updateTrayVisibility() {
+      const total = selectedLocalPaths.length + selectedDriveFiles.length;
+      document.getElementById('selected-count').innerText = total;
+      document.getElementById('selected-tray-wrapper').classList.toggle('hidden', total === 0);
+    }
+
+    function clearSelectedImages() {
+      selectedLocalPaths = [];
+      selectedDriveFiles = [];
+      document.getElementById('selected-tray').innerHTML = '';
+      updateTrayVisibility();
+    }
+
+    // --- PLATFORM TOGGLES ---
+    let allPlatformsChecked = true;
+    function toggleAllPlatforms() {
+      allPlatformsChecked = !allPlatformsChecked;
+      document.querySelectorAll('.plat-cb').forEach(cb => cb.checked = allPlatformsChecked);
+      document.getElementById('btn-toggle-all').innerText = allPlatformsChecked ? '[✓] Deselect All' : '[ ] Select All';
+    }
+
+    // --- PREVIEW CAPTIONS ---
+    async function previewCaptions() {
+      if (selectedLocalPaths.length === 0 && selectedDriveFiles.length === 0) {
+        alert("कृपया आधी किमान १ फोटो निवडा!");
+        return;
+      }
+      const ctx = document.getElementById('post-context').value;
+      const previewCard = document.getElementById('captions-preview-card');
+      const content = document.getElementById('captions-content');
+      previewCard.classList.remove('hidden');
+      content.innerHTML = '<span class="text-amber-400 flex items-center gap-1.5"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Gemini AI द्वारे कॅप्शन्स तयार होत आहेत...</span>';
+      lucide.createIcons();
+
+      try {
+        const res = await fetch('/api/post/generate-captions', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            image_paths: selectedLocalPaths,
+            drive_file_ids: selectedDriveFiles,
+            context: ctx
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          const c = data.captions;
+          content.innerHTML = `
+            <div class="space-y-3">
+              <div class="p-3 rounded-lg bg-obsidian-900 border border-slate-800">
+                <span class="font-bold text-amber-400 block mb-1">📸 Instagram:</span>
+                <p class="whitespace-pre-wrap">${c.instagram_caption || ''}</p>
+              </div>
+              <div class="p-3 rounded-lg bg-obsidian-900 border border-slate-800">
+                <span class="font-bold text-sky-400 block mb-1">💼 LinkedIn:</span>
+                <p class="whitespace-pre-wrap">${c.linkedin_post || ''}</p>
+              </div>
+              <div class="p-3 rounded-lg bg-obsidian-900 border border-slate-800">
+                <span class="font-bold text-slate-300 block mb-1">🐦 X (Twitter):</span>
+                <p class="whitespace-pre-wrap">${c.x_tweet || ''}</p>
+              </div>
+              <div class="p-3 rounded-lg bg-obsidian-900 border border-slate-800">
+                <span class="font-bold text-purple-400 block mb-1">🧵 Threads:</span>
+                <p class="whitespace-pre-wrap">${c.threads_post || ''}</p>
+              </div>
+            </div>
+          `;
+        } else {
+          content.innerHTML = `<span class="text-red-400">${data.error}</span>`;
+        }
+      } catch (e) { content.innerHTML = `<span class="text-red-400">${e}</span>`; }
+    }
+
+    // --- PUBLISH TO SELECTED PLATFORMS ---
+    async function publishMultiPost() {
+      if (selectedLocalPaths.length === 0 && selectedDriveFiles.length === 0) {
+        alert("कृपया आधी किमान १ फोटो निवडा!");
+        return;
+      }
+      const selectedPlatforms = Array.from(document.querySelectorAll('.plat-cb:checked')).map(cb => cb.value);
+      if (selectedPlatforms.length === 0) {
+        alert("कृपया किमान १ प्लॅटफॉर्म निवडा!");
+        return;
+      }
+
+      if (!confirm(`निवडलेल्या प्लॅटफॉर्म्सवर पोस्ट करायचे का: [${selectedPlatforms.join(', ')}]?`)) return;
+
+      const ctx = document.getElementById('post-context').value;
+      try {
+        const res = await fetch('/api/post/publish', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            image_paths: selectedLocalPaths,
+            drive_file_ids: selectedDriveFiles,
+            context: ctx,
+            platforms: selectedPlatforms
+          })
+        });
+        const data = await res.json();
+        alert(data.message || data.error);
+        switchTab('logs');
+      } catch (e) { alert(e); }
+    }
+
+    // --- STORIES STUDIO LOGIC ---
+    let storyLocalItems = []; // {path, name, media_type, preview_url}
+    let storyDriveItems = []; // {id, name, media_type, thumbnailLink}
+    let cachedStoryDriveMedia = [];
+    let currentStoryDriveFilter = 'all';
+    let allStoryPlatformsChecked = true;
+
+    function switchStorySource(src) {
+      if (src === 'local') {
+        document.getElementById('story-source-local').classList.remove('hidden');
+        document.getElementById('story-source-drive').classList.add('hidden');
+        document.getElementById('btn-story-src-local').className = "px-3 py-1.5 rounded-xl font-bold text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30";
+        document.getElementById('btn-story-src-drive').className = "px-3 py-1.5 rounded-xl font-bold text-xs bg-slate-800 text-slate-400 hover:text-slate-200";
+      } else {
+        document.getElementById('story-source-local').classList.add('hidden');
+        document.getElementById('story-source-drive').classList.remove('hidden');
+        document.getElementById('btn-story-src-drive').className = "px-3 py-1.5 rounded-xl font-bold text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30";
+        document.getElementById('btn-story-src-local').className = "px-3 py-1.5 rounded-xl font-bold text-xs bg-slate-800 text-slate-400 hover:text-slate-200";
+        loadStoryDriveMedia();
+      }
+    }
+
+    async function uploadStoryFiles(files) {
+      for (let f of files) {
+        const fd = new FormData();
+        fd.append('file', f);
+        try {
+          const res = await fetch('/api/story/upload', { method: 'POST', body: fd });
+          const data = await res.json();
+          if (data.success) {
+            storyLocalItems.push({
+              path: data.file_path,
+              name: data.file_name,
+              media_type: data.media_type,
+              preview_url: data.preview_url
+            });
+            addStoryTrayItem(data.preview_url, data.file_name, data.media_type, () => {
+              storyLocalItems = storyLocalItems.filter(item => item.path !== data.file_path);
+              refreshStoryPreview();
+            });
+            refreshStoryPreview();
+          } else {
+            alert(data.error || 'Upload failed');
+          }
+        } catch (err) {
+          alert('Upload error: ' + err);
+        }
+      }
+    }
+
+    function handleStoryFileSelect(event) {
+      uploadStoryFiles(event.target.files);
+      event.target.value = '';
+    }
+
+    // Drag & drop support for Stories Dropzone
+    const storyDropZone = document.getElementById('story-drop-zone');
+    if (storyDropZone) {
+      storyDropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        storyDropZone.classList.add('border-pink-500', 'bg-pink-500/5');
+      });
+      storyDropZone.addEventListener('dragleave', () => {
+        storyDropZone.classList.remove('border-pink-500', 'bg-pink-500/5');
+      });
+      storyDropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        storyDropZone.classList.remove('border-pink-500', 'bg-pink-500/5');
+        if (e.dataTransfer && e.dataTransfer.files.length) {
+          uploadStoryFiles(e.dataTransfer.files);
+        }
+      });
+    }
+
+    async function loadStoryDriveMedia() {
+      const grid = document.getElementById('story-drive-grid');
+      grid.innerHTML = '<p class="text-xs text-slate-500 col-span-full py-6 text-center">Drive मधील फोटो व रील्स लोड होत आहेत...</p>';
+      try {
+        const res = await fetch('/api/drive/media');
+        const data = await res.json();
+        if (data.success && data.media.length) {
+          cachedStoryDriveMedia = data.media;
+          renderStoryDriveGrid();
+        } else {
+          grid.innerHTML = '<p class="text-xs text-slate-500 col-span-full py-6 text-center">Drive मध्ये कोणतेही फोटो किंवा व्हिडिओ सापडले नाहीत.</p>';
+        }
+      } catch (e) {
+        grid.innerHTML = `<p class="text-xs text-red-400 col-span-full py-6 text-center">${e}</p>`;
+      }
+    }
+
+    function filterStoryDrive(filterType) {
+      currentStoryDriveFilter = filterType;
+      ['all', 'image', 'video'].forEach(t => {
+        const btn = document.getElementById(`story-filter-${t}`);
+        if (btn) {
+          btn.className = (t === filterType)
+            ? "px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30 font-bold"
+            : "px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 font-bold";
+        }
+      });
+      renderStoryDriveGrid();
+    }
+
+    function renderStoryDriveGrid() {
+      const grid = document.getElementById('story-drive-grid');
+      const items = currentStoryDriveFilter === 'all'
+        ? cachedStoryDriveMedia
+        : cachedStoryDriveMedia.filter(m => m.media_type === currentStoryDriveFilter);
+
+      if (!items.length) {
+        grid.innerHTML = '<p class="text-xs text-slate-500 col-span-full py-6 text-center">या प्रकारातील कोणतीही फाईल Drive मध्ये नाही.</p>';
+        return;
+      }
+
+      grid.innerHTML = '';
+      items.forEach(m => {
+        const el = document.createElement('div');
+        el.className = "cursor-pointer rounded-xl border border-slate-700 overflow-hidden hover:border-pink-400 p-1.5 bg-obsidian-900 relative";
+        const badge = m.media_type === 'video'
+          ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-pink-500/90 text-[9px] font-black text-white">REEL</span>'
+          : '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-amber-500/90 text-[9px] font-black text-black">PHOTO</span>';
+        el.innerHTML = `
+          ${badge}
+          <div class="h-16 bg-slate-800 rounded-lg flex items-center justify-center overflow-hidden">
+            ${m.thumbnailLink ? `<img src="${m.thumbnailLink}" class="w-full h-full object-cover">` : `<i data-lucide="${m.media_type === 'video' ? 'video' : 'image'}" class="w-5 h-5 text-slate-500"></i>`}
+          </div>
+          <p class="text-[10px] truncate text-slate-300 mt-1">${m.name}</p>
+        `;
+        el.onclick = () => {
+          storyDriveItems.push({
+            id: m.id,
+            name: m.name,
+            media_type: m.media_type,
+            thumbnailLink: m.thumbnailLink || ''
+          });
+          addStoryTrayItem(m.thumbnailLink || '', m.name, m.media_type, () => {
+            storyDriveItems = storyDriveItems.filter(item => item.id !== m.id);
+            refreshStoryPreview();
+          });
+          refreshStoryPreview();
+        };
+        grid.appendChild(el);
+      });
+      lucide.createIcons();
+    }
+
+    function addStoryTrayItem(previewUrl, label, mediaType, onRemove) {
+      const tray = document.getElementById('story-selected-tray');
+      const item = document.createElement('div');
+      item.className = "flex items-center gap-2 bg-slate-800 border border-slate-700 px-2.5 py-1.5 rounded-lg text-xs text-slate-200";
+      const iconHtml = mediaType === 'video'
+        ? `<i data-lucide="video" class="w-4 h-4 text-pink-400 shrink-0"></i>`
+        : (previewUrl ? `<img src="${previewUrl}" class="w-5 h-5 rounded object-cover">` : `<i data-lucide="image" class="w-4 h-4 text-amber-400"></i>`);
+
+      item.innerHTML = `
+        ${iconHtml}
+        <span class="max-w-[110px] truncate">${label}</span>
+        <span class="text-[9px] uppercase font-bold px-1 rounded ${mediaType === 'video' ? 'bg-pink-500/20 text-pink-300' : 'bg-amber-500/20 text-amber-300'}">${mediaType === 'video' ? 'REEL' : 'PHOTO'}</span>
+        <button class="text-slate-400 hover:text-red-400 font-bold ml-1">✕</button>
+      `;
+      item.querySelector('button').onclick = () => {
+        onRemove();
+        item.remove();
+        updateStoryTrayVisibility();
+      };
+      tray.appendChild(item);
+      lucide.createIcons();
+      updateStoryTrayVisibility();
+    }
+
+    function updateStoryTrayVisibility() {
+      const total = storyLocalItems.length + storyDriveItems.length;
+      document.getElementById('story-selected-count').innerText = total;
+      document.getElementById('story-tray-wrapper').classList.toggle('hidden', total === 0);
+    }
+
+    function clearSelectedStories() {
+      storyLocalItems = [];
+      storyDriveItems = [];
+      document.getElementById('story-selected-tray').innerHTML = '';
+      updateStoryTrayVisibility();
+      refreshStoryPreview();
+    }
+
+    function refreshStoryPreview() {
+      const stage = document.getElementById('story-preview-stage');
+      const latestLocal = storyLocalItems[storyLocalItems.length - 1];
+      const latestDrive = storyDriveItems[storyDriveItems.length - 1];
+
+      if (latestLocal) {
+        if (latestLocal.media_type === 'video') {
+          stage.innerHTML = `<video src="${latestLocal.preview_url}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
+        } else {
+          stage.innerHTML = `<img src="${latestLocal.preview_url}" class="w-full h-full object-cover">`;
+        }
+      } else if (latestDrive) {
+        if (latestDrive.thumbnailLink) {
+          stage.innerHTML = `<img src="${latestDrive.thumbnailLink}" class="w-full h-full object-cover">`;
+        } else {
+          stage.innerHTML = `<div class="p-4 text-center text-slate-300 text-xs"><i data-lucide="file-video" class="w-8 h-8 mx-auto mb-2 text-pink-400"></i>${latestDrive.name}</div>`;
+          lucide.createIcons();
+        }
+      } else {
+        stage.innerHTML = `<i data-lucide="aperture" class="w-8 h-8 mb-2 text-slate-600"></i><span class="text-[11px]">येथे Story प्रिव्ह्यू दिसेल</span>`;
+        lucide.createIcons();
+      }
+    }
+
+    function toggleAllStoryPlatforms() {
+      allStoryPlatformsChecked = !allStoryPlatformsChecked;
+      document.querySelectorAll('.story-plat-cb').forEach(cb => cb.checked = allStoryPlatformsChecked);
+      document.getElementById('btn-story-toggle-all').innerText = allStoryPlatformsChecked ? '[✓] Deselect All' : '[ ] Select All';
+    }
+
+    async function publishStoryNow() {
+      if (storyLocalItems.length === 0 && storyDriveItems.length === 0) {
+        alert("कृपया आधी स्टोरीसाठी किमान १ Photo किंवा Reel निवडा!");
+        return;
+      }
+      const selectedPlatforms = Array.from(document.querySelectorAll('.story-plat-cb:checked')).map(cb => cb.value);
+      if (selectedPlatforms.length === 0) {
+        alert("कृपया किमान १ Story प्लॅटफॉर्म निवडा!");
+        return;
+      }
+
+      if (!confirm(`निवडलेल्या प्लॅटफॉर्म्सवर Story ठेवायची का: [${selectedPlatforms.join(', ')}]?`)) return;
+
+      try {
+        const res = await fetch('/api/story/publish', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            media_paths: storyLocalItems.map(i => i.path),
+            drive_file_ids: storyDriveItems.map(i => ({ id: i.id, name: i.name })),
+            platforms: selectedPlatforms
+          })
+        });
+        const data = await res.json();
+        alert(data.message || data.error);
+        switchTab('logs');
+      } catch (e) {
+        alert(e);
+      }
+    }
+
+    // --- INBOX SCANNER ---
+    async function scanInquiries() {
+      const container = document.getElementById('inbox-list');
+      container.innerHTML = '<div class="p-12 text-center text-amber-400"><i data-lucide="loader" class="w-6 h-6 animate-spin mx-auto mb-2"></i> सर्व प्लॅटफॉर्म्स व Gmail वर नवीन विचारणा शोधत आहे...</div>';
+      lucide.createIcons();
+
+      try {
+        const res = await fetch('/api/inbox/scan');
+        const data = await res.json();
+        
+        if (data.email_status) {
+          document.getElementById('email-status-pill').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Gmail: ${data.email_status}</span>`;
+        }
+
+        if (data.success && data.inquiries.length > 0) {
+          container.innerHTML = '';
+          document.getElementById('inquiry-count').innerText = `${data.inquiries.length} Items`;
+          data.inquiries.forEach(inq => {
+            const card = document.createElement('div');
+            card.className = "p-4 rounded-xl border border-slate-800 bg-obsidian-950/80 flex items-start justify-between gap-4 text-xs";
+            
+            let badgeClass = 'bg-blue-500/20 text-blue-400 border border-blue-500/30';
+            if (inq.platform === 'Instagram') badgeClass = 'bg-pink-500/20 text-pink-400 border border-pink-500/30';
+            if (inq.platform === 'Gmail') badgeClass = 'bg-red-500/20 text-red-400 border border-red-500/30';
+
+            card.innerHTML = `
+              <div class="space-y-1 flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${badgeClass}">${inq.platform}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/10 text-amber-400 border border-amber-500/20">${inq.category || 'Inquiry'}</span>
+                  <span class="text-xs font-bold text-slate-200 truncate">${inq.sender}</span>
+                </div>
+                <p class="text-sm text-slate-100 font-semibold">${inq.text}</p>
+                <p class="text-xs text-slate-400">${inq.context}</p>
+              </div>
+              <span class="text-xs text-slate-500 whitespace-nowrap">${inq.time ? inq.time.slice(0, 16) : ''}</span>
+            `;
+            container.appendChild(card);
+          });
+        } else {
+          document.getElementById('inquiry-count').innerText = "0 Items";
+          container.innerHTML = `
+            <div class="p-16 text-center text-slate-400 text-sm bg-obsidian-900/40 rounded-xl border border-slate-800/80">
+              <i data-lucide="check-circle" class="w-8 h-8 text-emerald-400 mx-auto mb-2"></i>
+              सध्या कोणतीही नवीन प्रलंबित विचारणा नाही. All caught up!
+            </div>
+          `;
+          lucide.createIcons();
+        }
+      } catch (e) {
+        container.innerHTML = `
+          <div class="p-8 text-center text-rose-400 text-xs bg-rose-500/10 rounded-2xl border border-rose-500/20 space-y-3">
+            <i data-lucide="wifi-off" class="w-8 h-8 text-rose-400 mx-auto"></i>
+            <h4 class="font-bold text-sm text-slate-100">डॅशबोर्ड सर्व्हरशी संपर्क तुटला (Connection Error)</h4>
+            <p class="text-slate-400 max-w-md mx-auto text-xs leading-relaxed">
+              सर्व्हर तात्पुरता बंद झाला असावा किंवा प्रतिसाद देण्यास वेळ लागत आहे.<br/>
+              कृपया <strong>LAUNCH_VKVV_CONTROL_CENTER.bat</strong> सुरू असल्याची खात्री करा.
+            </p>
+            <div class="pt-2">
+              <button onclick="scanInquiries()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-obsidian-950 font-bold text-xs transition-all shadow cursor-pointer">
+                🔄 पुन्हा स्कॅन करा (Retry Scan)
+              </button>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+      }
+    }
+
+    // --- REALTIME LOG POLLER ---
+    async function pollLogs() {
+      try {
+        const res = await fetch('/api/logs');
+        const data = await res.json();
+        const logsEl = document.getElementById('logs-container');
+        if (data.logs && data.logs.length) {
+          logsEl.innerHTML = data.logs.map(l => `<div>${l}</div>`).join('');
+          logsEl.scrollTop = logsEl.scrollHeight;
+        }
+
+        const badge = document.getElementById('live-progress-badge');
+        if (data.state && data.state.is_running) {
+          badge.classList.remove('hidden');
+          document.getElementById('progress-task-name').innerText = data.state.current_task || 'Running...';
+        } else {
+          badge.classList.add('hidden');
+        }
+      } catch (e) {}
+    }
+
+    async function clearLogs() {
+      await fetch('/api/logs/clear', { method: 'POST' });
+      document.getElementById('logs-container').innerHTML = '<div class="text-slate-500">Log stream cleared.</div>';
+    }
+
+    // ==============================================================================
+    // VKVV AI MITRA - FLOATING BOT CLIENT
+    // ==============================================================================
+    let botChatOpen = false;
+
+    function toggleBotModal() {
+      const modal = document.getElementById('bot-modal');
+      botChatOpen = !botChatOpen;
+      if (botChatOpen) {
+        modal.classList.remove('hidden');
+        document.getElementById('bot-input').focus();
+        scrollToBottomBot();
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function scrollToBottomBot() {
+      const container = document.getElementById('bot-messages');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function formatBotText(text) {
+      if (!text) return '';
+      // Escape HTML
+      let formatted = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      
+      // Format bold **text**
+      formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300 font-bold">$1</strong>');
+      // Format code `code`
+      formatted = formatted.replace(/`([^`]+)`/g, '<code class="bg-obsidian-950 px-1.5 py-0.5 rounded text-amber-400 font-mono text-[11px] border border-amber-500/20">$1</code>');
+      // Format bullet lines
+      formatted = formatted.replace(/^• (.*)$/gm, '<li class="ml-3 list-disc text-slate-200">$1</li>');
+      formatted = formatted.replace(/^- (.*)$/gm, '<li class="ml-3 list-disc text-slate-200">$1</li>');
+      // Format newlines
+      formatted = formatted.replace(/\n/g, '<br/>');
+      return formatted;
+    }
+
+    function appendUserMessage(text) {
+      const container = document.getElementById('bot-messages');
+      const div = document.createElement('div');
+      div.className = "flex justify-end";
+      div.innerHTML = `
+        <div class="max-w-[85%] bg-amber-500 text-obsidian-950 px-3.5 py-2 rounded-2xl rounded-tr-none text-xs font-semibold shadow-md">
+          ${text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+        </div>
+      `;
+      container.appendChild(div);
+      scrollToBottomBot();
+    }
+
+    function appendBotMessage(text) {
+      const container = document.getElementById('bot-messages');
+      const div = document.createElement('div');
+      div.className = "flex items-start gap-2.5";
+      div.innerHTML = `
+        <div class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-obsidian-950 text-xs font-bold shrink-0 mt-0.5 shadow">
+          ॐ
+        </div>
+        <div class="max-w-[85%] bg-obsidian-900 border border-slate-800 text-slate-200 px-3.5 py-2.5 rounded-2xl rounded-tl-none text-xs leading-relaxed shadow-md">
+          ${formatBotText(text)}
+        </div>
+      `;
+      container.appendChild(div);
+      scrollToBottomBot();
+    }
+
+    function appendBotTyping() {
+      const container = document.getElementById('bot-messages');
+      const div = document.createElement('div');
+      div.id = "bot-typing-indicator";
+      div.className = "flex items-start gap-2.5";
+      div.innerHTML = `
+        <div class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-obsidian-950 text-xs font-bold shrink-0 mt-0.5 shadow">
+          ॐ
+        </div>
+        <div class="bg-obsidian-900 border border-slate-800 text-amber-400 px-3 py-2 rounded-2xl rounded-tl-none text-xs flex items-center gap-1.5">
+          <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
+          <span>लॉग्स तपासत आहे...</span>
+        </div>
+      `;
+      container.appendChild(div);
+      lucide.createIcons();
+      scrollToBottomBot();
+    }
+
+    function removeBotTyping() {
+      const ind = document.getElementById('bot-typing-indicator');
+      if (ind) ind.remove();
+    }
+
+    function sendQuickPrompt(query) {
+      document.getElementById('bot-input').value = query;
+      sendBotMessage();
+    }
+
+    async function sendBotMessage() {
+      const input = document.getElementById('bot-input');
+      const query = input.value.trim();
+      if (!query) return;
+
+      if (!botChatOpen) {
+        toggleBotModal();
+      }
+
+      appendUserMessage(query);
+      input.value = '';
+      appendBotTyping();
+
+      try {
+        const res = await fetch('/api/bot/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ query: query })
+        });
+        const data = await res.json();
+        removeBotTyping();
+        if (data.success) {
+          appendBotMessage(data.reply);
+        } else {
+          appendBotMessage("माफ कर भावा, उत्तर मिळवताना त्रुटी आली: " + (data.error || "Unknown error"));
+        }
+      } catch (err) {
+        removeBotTyping();
+        appendBotMessage("कनेक्शन त्रुटी: " + err);
+      }
+    }
+
+    async function triggerLinkedInReauth() {
+      appendUserMessage("LinkedIn Re-authenticate करा");
+      appendBotTyping();
+      try {
+        const res = await fetch('/api/auth/linkedin', { method: 'POST' });
+        const data = await res.json();
+        removeBotTyping();
+        if (data.success) {
+          appendBotMessage("✅ भावा, LinkedIn OAuth लॉगिन ब्राऊझरमध्ये उघडले आहे! कृपया ब्राऊझर विंडोमध्ये 'Allow' किंवा 'Sign In' कर. नवीन ६० दिवसांचे टोकन आपोआप सेव्ह होईल!");
+        } else {
+          appendBotMessage("⚠️ त्रुटी: " + data.error);
+        }
+      } catch (e) {
+        removeBotTyping();
+        appendBotMessage("⚠️ त्रुटी: " + e);
+      }
+    }
+
+    // Init
+    refreshStatus();
+    setInterval(pollLogs, 2000);
+    setInterval(refreshStatus, 15000);
+  </script>
+
+  <!-- ============================================================================== -->
+  <!-- FLOATING VKVV AI MITRA CHAT WIDGET -->
+  <!-- ============================================================================== -->
+  
+  <!-- Floating Button -->
+  <button id="bot-toggle-btn" onclick="toggleBotModal()" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-obsidian-950 font-black shadow-2xl shadow-amber-500/40 hover:scale-105 active:scale-95 transition-all border border-amber-300 cursor-pointer">
+    <div class="relative flex items-center justify-center">
+      <i data-lucide="bot" class="w-5 h-5"></i>
+      <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-obsidian-950 animate-pulse"></span>
+    </div>
+    <span class="text-xs sm:text-sm tracking-wide">VKVV AI Mitra</span>
+    <span class="hidden sm:inline-block bg-obsidian-950/25 text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-bold">मित्रा</span>
+  </button>
+
+  <!-- Floating Chat Window -->
+  <div id="bot-modal" class="fixed bottom-20 right-4 sm:right-6 z-50 w-96 max-w-[calc(100vw-2rem)] h-[550px] max-h-[82vh] studio-card rounded-2xl flex flex-col shadow-2xl border border-amber-500/40 overflow-hidden hidden transition-all duration-300 bg-obsidian-900/95 backdrop-blur-xl">
+    
+    <!-- Header -->
+    <div class="p-3.5 border-b border-amber-500/20 bg-obsidian-950/90 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-md flex items-center justify-center">
+          <div class="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center">
+            <span class="text-sm font-black text-amber-400">ॐ</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h4 class="text-xs font-bold text-slate-100">VKVV AI Mitra</h4>
+            <span class="flex items-center gap-1 text-[10px] font-semibold text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ऑनलाइन
+            </span>
+          </div>
+          <p class="text-[10px] text-slate-400">लाइव्ह लॉग्स व सिस्टीम तपासणी</p>
+        </div>
+      </div>
+      <button onclick="toggleBotModal()" class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-slate-100 flex items-center justify-center transition-all">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Quick Question Chips -->
+    <div class="px-3 py-2 bg-obsidian-950/40 border-b border-slate-800/80 flex items-center gap-1.5 overflow-x-auto text-[11px] no-scrollbar">
+      <button onclick="sendQuickPrompt('Bro, what just happened? काय झालं?')" class="px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 whitespace-nowrap transition-all font-medium">
+        ⚡ Bro, what happened?
+      </button>
+      <button onclick="sendQuickPrompt('LinkedIn का फेल झालं?')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 whitespace-nowrap transition-all">
+        💼 LinkedIn का फेल झालं?
+      </button>
+      <button onclick="sendQuickPrompt('Pinterest का फेल झालं?')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 whitespace-nowrap transition-all">
+        📌 Pinterest का फेल झालं?
+      </button>
+      <button onclick="sendQuickPrompt('सिस्टम स्टेटस आणि API ची माहिती सांग')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 whitespace-nowrap transition-all">
+        📊 स्टेटस सांग
+      </button>
+      <button onclick="triggerLinkedInReauth()" class="px-2.5 py-1 rounded-full bg-blue-500/15 hover:bg-blue-500/30 text-blue-400 border border-blue-500/30 whitespace-nowrap transition-all font-semibold">
+        🔑 Re-auth LinkedIn
+      </button>
+    </div>
+
+    <!-- Chat Messages Scroll Container -->
+    <div id="bot-messages" class="flex-1 p-3.5 overflow-y-auto space-y-3">
+      <!-- Default Greeting -->
+      <div class="flex items-start gap-2.5">
+        <div class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-obsidian-950 text-xs font-bold shrink-0 mt-0.5 shadow">
+          ॐ
+        </div>
+        <div class="max-w-[88%] bg-obsidian-900 border border-slate-800 text-slate-200 px-3.5 py-2.5 rounded-2xl rounded-tl-none text-xs leading-relaxed shadow-md">
+          नमस्कार वरद भावा! 🙏 मी तुझा <strong>VKVV AI मित्र</strong>.<br/><br/>
+          काही अडचण आली किंवा एखादी पोस्ट फेल झाली तर अजिबात काळजी करू नकोस. फक्त मला विचार — <strong>"Bro, what just happened?"</strong> मी लगेच लॉग्स तपासून स्पष्ट सांगेन!
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Footer -->
+    <div class="p-2.5 bg-obsidian-950 border-t border-slate-800/80 flex items-center gap-2">
+      <input id="bot-input" type="text" placeholder="भावा, काहीही विचार... (Ask anything)" class="flex-1 bg-obsidian-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500" onkeydown="if(event.key==='Enter') sendBotMessage()">
+      <button onclick="sendBotMessage()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-obsidian-950 font-bold flex items-center justify-center transition-all cursor-pointer shadow">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+  </div>
+</body>
+</html>

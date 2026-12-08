@@ -1,0 +1,89 @@
+# ==============================================================================
+#                  PRARTHANA BY VKVV PANDIT - CONFIGURATION
+# ==============================================================================
+# This is your main configuration file.
+# Plain English, easy to read, and simple to edit.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. VIDEO DETAILS (CHANGE THIS WHEN YOU CHANGE THE VIDEO)
+# ------------------------------------------------------------------------------
+video:
+  # Path to your video file on the computer / server.
+  # THIS IS THE MAIN THING YOU CHANGE when you want to stream a new video!
+  # All slots below will automatically use this video file.
+  video_path: "videos/atharvashirsha.mp4"
+
+  # Name of the video (used in the YouTube title and descriptions)
+  video_name: "Ganpati Atharvashirsha"
+
+  # Optional future fields (leave empty "" for now)
+  # When ready, ffmpeg will automatically join intro + main video + outro.
+  intro_path: ""
+  outro_path: ""
+
+# ------------------------------------------------------------------------------
+# 2. PRAYER SERIES START DATE
+# ------------------------------------------------------------------------------
+# Set the date when Day 1 starts.
+# Format: YYYY-MM-DD (Year-Month-Day)
+# Day N is calculated automatically: (today - start_date) + 1.
+start_date: "2026-11-17"
+
+# ------------------------------------------------------------------------------
+# 3. YOUTUBE SETTINGS
+# ------------------------------------------------------------------------------
+youtube:
+  # Video Category:
+  # 22 = People & Blogs (Default for devotional/cultural content)
+  category_id: "22"
+
+  # Live broadcast privacy status:
+  # "public" = everyone can watch (for daily live stream)
+  # "unlisted" = only people with link can watch (used for test-now mode)
+  privacy_status: "public"
+
+  # Is this video made for kids under COPPA?
+  # Always false for general devotional prayer streams
+  made_for_kids: false
+
+# ------------------------------------------------------------------------------
+# 4. DAILY STREAMING SLOTS
+# ------------------------------------------------------------------------------
+# Each slot represents a world region and its local prayer time.
+# Indian Standard Time (IST) is automatically calculated with daylight saving support!
+# To turn a slot ON, set enabled: true
+# To turn a slot OFF, set enabled: false
+# ------------------------------------------------------------------------------
+slots:
+  # Slot 1: United States (East Coast) + Eastern Canada (New York / Toronto time)
+  # Currently ACTIVE
+  - region_name: "US East + Canada"
+    local_time: "06:30"
+    timezone: "America/New_York"
+    # India time (IST): 05:00 PM IST (Winter EST) / 04:00 PM IST (Summer EDT)
+    enabled: true
+
+  # Slot 2: United Kingdom (London time)
+  # Disabled for now - ready for later
+  - region_name: "UK"
+    local_time: "07:00"
+    timezone: "Europe/London"
+    # India time (IST): 12:30 PM IST (Winter GMT) / 11:30 AM IST (Summer BST)
+    enabled: false
+
+  # Slot 3: United States (West Coast / California time)
+  # Disabled for now - ready for later
+  - region_name: "US West"
+    local_time: "06:30"
+    timezone: "America/Los_Angeles"
+    # India time (IST): 08:00 PM IST (Winter PST) / 07:00 PM IST (Summer PDT)
+    enabled: false
+
+  # Slot 4: Gulf Countries (Dubai, UAE time)
+  # Disabled for now - ready for later
+  - region_name: "Gulf"
+    local_time: "06:00"
+    timezone: "Asia/Dubai"
+    # India time (IST): 07:30 AM IST (Gulf standard time, no daylight saving)
+    enabled: false

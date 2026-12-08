@@ -1,0 +1,42 @@
+# ==============================================================================
+# PRARTHANA BY VKVV PANDIT - GITIGNORE
+# ==============================================================================
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Google & YouTube OAuth files
+credentials/*.json
+credentials/*.pickle
+token.pickle
+token.json
+client_secret*.json
+
+# Logs
+*.log
+logs/*.log
+
+# Python cache & virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+ENV/
+
+# Large media files (keep sample templates, ignore local video files)
+videos/*.mp4
+videos/*.mov
+videos/*.mkv
+videos/*.avi
+!videos/.gitkeep
+
+# System & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
