@@ -12,7 +12,8 @@ import threading
 import imaplib
 import requests
 from pathlib import Path
-from flask import Flask, render_template, request, jsonify, send_from_directory
+from urllib.parse import urlparse
+from flask import Flask, render_template, request, jsonify, send_from_directory, send_file
 from werkzeug.utils import secure_filename
 
 # Import Project Modules
@@ -20,6 +21,7 @@ from multi_platform_poster.config import get_platform_status
 from multi_platform_poster.publisher import publish_multi_platform
 from multi_platform_poster.caption_generator import generate_platform_captions as generate_multi_platform_captions
 from multi_platform_poster.image_processor import prepare_images_list
+from multi_platform_poster.ig_audio_service import search_ig_audio, download_ig_audio
 from multi_platform_poster.uploaders.story_post import publish_stories, detect_story_media_type
 from inbox_scanner import scan_all_inquiries
 from drive_photo_picker import list_drive_photos, list_drive_media, download_drive_photo
@@ -269,6 +271,39 @@ def api_generate_captions():
 
 
 # ==============================================================================
+# ROUTE: INSTAGRAM AUDIO REPO SEARCH & PREVIEW
+# ==============================================================================
+@app.route("/api/audio/search", methods=["GET"])
+def api_audio_search():
+    query = request.args.get("q", "").strip()
+    audio_type = request.args.get("type", "music").strip()
+    res = search_ig_audio(query=query, audio_type=audio_type)
+    status_code = 200 if res.get("success") else 400
+    return jsonify(res), status_code
+
+
+@app.route("/api/audio/preview", methods=["GET"])
+def api_audio_preview():
+    audio_id = request.args.get("audio_id", "").strip()
+    url = request.args.get("url", "").strip()
+    if not audio_id or not url:
+        return jsonify({"success": False, "error": "Missing audio_id or url"}), 400
+
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or not (
+        host.endswith("fbcdn.net") or host.endswith("facebook.com") or host.endswith("instagram.com")
+    ):
+        return jsonify({"success": False, "error": "Invalid audio preview host"}), 400
+
+    try:
+        local_path = download_ig_audio(url, audio_id)
+        return send_file(local_path, mimetype="audio/mp4")
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
+# ==============================================================================
 # ROUTE: PUBLISH TO SELECTED PLATFORMS
 # ==============================================================================
 @app.route("/api/post/publish", methods=["POST"])
@@ -281,6 +316,7 @@ def api_publish_post():
     drive_file_ids = data.get("drive_file_ids", [])
     context = data.get("context", "")
     platforms = data.get("platforms", ["instagram", "facebook", "linkedin", "x", "threads", "pinterest"])
+    selected_song = data.get("selected_song")
 
     # Download any Drive files if selected
     for item in drive_file_ids:
@@ -293,16 +329,26 @@ def api_publish_post():
 
     def task():
         execution_state["is_running"] = True
-        execution_state["current_task"] = f"Publishing to {len(platforms)} Platforms"
-        add_log(f"🚀 Publishing {len(image_paths)} image(s) to: {', '.join(platforms)}...")
+        song_label = f" + 🎵 {selected_song.get('title')}" if selected_song and selected_song.get("title") else ""
+        execution_state["current_task"] = f"Publishing to {len(platforms)} Platforms{song_label}"
+        add_log(f"🚀 Publishing {len(image_paths)} image(s){song_label} to: {', '.join(platforms)}...")
         try:
             report = publish_multi_platform(
                 image_paths=image_paths,
                 extra_context=context,
                 preview_only=False,
-                platforms=platforms
+                platforms=platforms,
+                selected_song=selected_song
             )
             execution_state["last_result"] = report
+            for plat, res in (report or {}).items():
+                if isinstance(res, dict):
+                    if res.get("success"):
+                        add_log(f"  ✅ {plat}: Published ({res.get('post_id') or res.get('pin_id') or 'OK'})")
+                    elif res.get("skipped"):
+                        add_log(f"  ⏸️ {plat}: Skipped ({res.get('error', '')})")
+                    else:
+                        add_log(f"  ❌ {plat}: Failed ({res.get('error', 'Unknown error')})")
             add_log("✅ Publishing completed! Check final report.")
         except Exception as e:
             add_log(f"❌ Error during multi-platform publish: {e}")

@@ -76,3 +76,61 @@ def post_to_facebook(image_urls: list[str] | str, caption: str) -> dict:
 
     except Exception as e:
         return {"success": False, "error": str(e)}
+
+
+def post_video_to_facebook(video_url: str, caption: str, local_video_path: str | None = None) -> dict:
+    """
+    Publishes a video (e.g., photo + Instagram song MP4) as a Facebook Page Reel.
+    """
+    if not META_ACCESS_TOKEN or not FACEBOOK_PAGE_ID:
+        return {"success": False, "error": "Facebook credentials (META_ACCESS_TOKEN / FACEBOOK_PAGE_ID) missing."}
+
+    import time
+    from pathlib import Path
+
+    page_token = _get_page_access_token()
+
+    try:
+        start_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{FACEBOOK_PAGE_ID}/video_reels"
+        start_res = requests.post(
+            start_url,
+            data={"upload_phase": "start", "access_token": page_token},
+            timeout=30,
+        ).json()
+
+        video_id = start_res.get("video_id")
+        upload_url = start_res.get("upload_url")
+        if not video_id or not upload_url:
+            return {"success": False, "error": f"Facebook Reel init failed: {start_res}"}
+
+        if local_video_path and Path(local_video_path).exists():
+            video_data = Path(local_video_path).read_bytes()
+        else:
+            video_data = requests.get(video_url, timeout=120).content
+
+        upload_headers = {
+            "Authorization": f"OAuth {page_token}",
+            "offset": "0",
+            "X-Entity-Length": str(len(video_data)),
+        }
+        upload_res = requests.post(upload_url, data=video_data, headers=upload_headers, timeout=180)
+        if upload_res.status_code != 200:
+            return {"success": False, "error": f"Facebook video stream upload failed ({upload_res.status_code}): {upload_res.text}"}
+
+        finish_payload = {
+            "access_token": page_token,
+            "upload_phase": "finish",
+            "video_id": video_id,
+            "video_state": "PUBLISHED",
+            "description": caption,
+        }
+        for _ in range(3):
+            fin_res = requests.post(start_url, data=finish_payload, timeout=60)
+            fin_json = fin_res.json()
+            if fin_res.status_code == 200 and fin_json.get("success"):
+                return {"success": True, "post_id": video_id, "platform": "Facebook (Music Reel)"}
+            time.sleep(5)
+
+        return {"success": False, "error": f"Facebook Reel publish failed: {fin_res.text}"}
+    except Exception as e:
+        return {"success": False, "error": str(e)}

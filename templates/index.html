@@ -309,11 +309,53 @@
             </div>
           </div>
 
-          <!-- 2. Target Platforms Selection -->
+          <!-- 2. Add Song / Music (Optional - Instagram Audio Repo) -->
+          <div class="studio-card rounded-2xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider">
+                <i data-lucide="music" class="w-4 h-4"></i> २. गाणे निवडा (Optional • Instagram Audio Repo)
+              </h3>
+              <button onclick="searchIgSongs(true)" type="button" class="text-xs font-bold px-3 py-1 rounded-lg bg-pink-500/15 text-pink-400 border border-pink-500/30 hover:bg-pink-500/25 flex items-center gap-1 cursor-pointer">
+                <i data-lucide="flame" class="w-3.5 h-3.5"></i> Trending
+              </button>
+            </div>
+
+            <!-- Selected Song Banner -->
+            <div id="ig-selected-song-banner" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/40 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img id="ig-selected-cover" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-slate-800 shrink-0">
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-amber-300 truncate" id="ig-selected-title">Selected Song</div>
+                  <div class="text-[11px] text-slate-300 truncate" id="ig-selected-meta">Artist • 0:00</div>
+                </div>
+              </div>
+              <button onclick="clearSelectedIgSong()" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-bold shrink-0 cursor-pointer">
+                ✕ Remove
+              </button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="flex items-center gap-2">
+              <input id="ig-song-query" type="text" placeholder="गाणे शोधा (उदा. Om, Shiv, Aarti, Hanuman, Bhajan)..." onkeydown="if(event.key==='Enter'){event.preventDefault(); searchIgSongs(false);}" class="flex-1 bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500">
+              <button onclick="searchIgSongs(false)" type="button" id="btn-ig-song-search" class="px-4 py-2.5 rounded-xl font-bold text-xs bg-amber-500 hover:bg-amber-400 text-black transition-all flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="search" class="w-4 h-4"></i> Search
+              </button>
+            </div>
+
+            <!-- Results List -->
+            <div id="ig-song-results" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+              <p class="text-xs text-slate-500 text-center py-4">
+                Instagram म्युझिक लायब्ररीतून गाणे शोधण्यासाठी वर नाव टाइप करा किंवा <b>Trending</b> वर क्लिक करा. (गाणे निवडले नाही तर नेहमीप्रमाणे साधी Photo पोस्ट होईल.)
+              </p>
+            </div>
+            <audio id="ig-song-audio-player" class="hidden"></audio>
+          </div>
+
+          <!-- 3. Target Platforms Selection -->
           <div class="studio-card rounded-2xl p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider">
-                <i data-lucide="share-2" class="w-4 h-4"></i> २. कोणत्या प्लॅटफॉर्म्सवर पोस्ट करायचे?
+                <i data-lucide="share-2" class="w-4 h-4"></i> ३. कोणत्या प्लॅटफॉर्म्सवर पोस्ट करायचे?
               </h3>
               <button onclick="toggleAllPlatforms()" id="btn-toggle-all" class="text-xs font-bold px-3 py-1 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:bg-amber-500/30">
                 [✓] Deselect All
@@ -362,7 +404,7 @@
 
           <div class="studio-card rounded-2xl p-6 space-y-5">
             <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider border-b border-slate-800 pb-3">
-              <i data-lucide="sparkles" class="w-4 h-4"></i> ३. संदर्भ व पब्लिशिंग
+              <i data-lucide="sparkles" class="w-4 h-4"></i> ४. संदर्भ व पब्लिशिंग
             </h3>
 
             <div>
@@ -647,6 +689,9 @@
 
     let selectedLocalPaths = [];
     let selectedDriveFiles = [];
+    let selectedIgSong = null;
+    let igSearchTracks = [];
+    let currentPreviewAudioId = null;
 
     // --- TAB SWITCHING (ISOLATED PAGES) ---
     function switchTab(tabId) {
@@ -915,6 +960,124 @@
       } catch (e) { content.innerHTML = `<span class="text-red-400">${e}</span>`; }
     }
 
+    // --- INSTAGRAM AUDIO REPO SEARCH & SELECTION ---
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    async function searchIgSongs(trending = false) {
+      const input = document.getElementById('ig-song-query');
+      const query = trending ? '' : (input.value || '').trim();
+      if (trending) input.value = '';
+
+      const listEl = document.getElementById('ig-song-results');
+      listEl.innerHTML = '<div class="py-6 text-center text-xs text-amber-400 flex items-center justify-center gap-2"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Instagram Audio Repo शोधत आहे...</div>';
+      lucide.createIcons();
+
+      try {
+        const res = await fetch(`/api/audio/search?q=${encodeURIComponent(query)}&type=music`);
+        const data = await res.json();
+        if (!data.success) {
+          listEl.innerHTML = `<p class="text-xs text-rose-400 text-center py-4">${escapeHtml(data.error || 'Failed to load Instagram audio.')}</p>`;
+          return;
+        }
+        igSearchTracks = data.tracks || [];
+        renderIgSongResults();
+      } catch (e) {
+        listEl.innerHTML = `<p class="text-xs text-rose-400 text-center py-4">Error: ${escapeHtml(e)}</p>`;
+      }
+    }
+
+    function renderIgSongResults() {
+      const listEl = document.getElementById('ig-song-results');
+      if (!igSearchTracks.length) {
+        listEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">या नावाने कोणतेही गाणे Instagram Repo मध्ये सापडले नाही. वेगळा शब्द वापरून पहा.</p>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      igSearchTracks.forEach((track, idx) => {
+        const isSelected = selectedIgSong && selectedIgSong.audio_id === track.audio_id;
+        const isPlaying = currentPreviewAudioId === track.audio_id;
+        const row = document.createElement('div');
+        row.className = `p-2.5 rounded-xl border flex items-center justify-between gap-3 transition-all ${
+          isSelected
+            ? 'bg-amber-500/15 border-amber-500/60'
+            : 'bg-obsidian-950/70 border-slate-800 hover:border-slate-600'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            ${track.cover_url
+              ? `<img src="${escapeHtml(track.cover_url)}" class="w-9 h-9 rounded-lg object-cover bg-slate-800 shrink-0">`
+              : `<div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-amber-400 shrink-0"><i data-lucide="music" class="w-4 h-4"></i></div>`}
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-100 truncate">${escapeHtml(track.title)}</div>
+              <div class="text-[11px] text-slate-400 truncate">${escapeHtml(track.artist)} • ${escapeHtml(track.duration_label)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="toggleIgSongPreview(${idx})" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer" title="Preview">
+              ${isPlaying ? '⏸' : '▶'}
+            </button>
+            <button type="button" onclick="selectIgSong(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+              isSelected
+                ? 'bg-emerald-500 text-black'
+                : 'bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black border border-amber-500/30'
+            }">
+              ${isSelected ? '✓ Selected' : 'Use Song'}
+            </button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function toggleIgSongPreview(idx) {
+      const track = igSearchTracks[idx];
+      if (!track) return;
+      const player = document.getElementById('ig-song-audio-player');
+
+      if (currentPreviewAudioId === track.audio_id && !player.paused) {
+        player.pause();
+        currentPreviewAudioId = null;
+        renderIgSongResults();
+        return;
+      }
+
+      currentPreviewAudioId = track.audio_id;
+      player.src = `/api/audio/preview?audio_id=${encodeURIComponent(track.audio_id)}&url=${encodeURIComponent(track.download_url)}`;
+      player.onended = () => {
+        currentPreviewAudioId = null;
+        renderIgSongResults();
+      };
+      player.play().catch(err => {
+        currentPreviewAudioId = null;
+        renderIgSongResults();
+        alert('Audio preview failed: ' + err);
+      });
+      renderIgSongResults();
+    }
+
+    function selectIgSong(idx) {
+      const track = igSearchTracks[idx];
+      if (!track) return;
+      selectedIgSong = track;
+      document.getElementById('ig-selected-cover').src = track.cover_url || '';
+      document.getElementById('ig-selected-title').innerText = `🎵 ${track.title}`;
+      document.getElementById('ig-selected-meta').innerText = `${track.artist} • ${track.duration_label} (पोस्ट सोबत हे गाणे MP4 व्हिडिओ/रील स्वरूपात पब्लिश होईल)`;
+      document.getElementById('ig-selected-song-banner').classList.remove('hidden');
+      renderIgSongResults();
+    }
+
+    function clearSelectedIgSong() {
+      selectedIgSong = null;
+      const player = document.getElementById('ig-song-audio-player');
+      if (player) { player.pause(); currentPreviewAudioId = null; }
+      document.getElementById('ig-selected-song-banner').classList.add('hidden');
+      renderIgSongResults();
+    }
+
     // --- PUBLISH TO SELECTED PLATFORMS ---
     async function publishMultiPost() {
       if (selectedLocalPaths.length === 0 && selectedDriveFiles.length === 0) {
@@ -927,7 +1090,8 @@
         return;
       }
 
-      if (!confirm(`निवडलेल्या प्लॅटफॉर्म्सवर पोस्ट करायचे का: [${selectedPlatforms.join(', ')}]?`)) return;
+      const songConfirmNote = selectedIgSong ? `\n🎵 गाणे: ${selectedIgSong.title} (${selectedIgSong.artist})` : '';
+      if (!confirm(`निवडलेल्या प्लॅटफॉर्म्सवर पोस्ट करायचे का: [${selectedPlatforms.join(', ')}]?${songConfirmNote}`)) return;
 
       const ctx = document.getElementById('post-context').value;
       try {
@@ -938,7 +1102,8 @@
             image_paths: selectedLocalPaths,
             drive_file_ids: selectedDriveFiles,
             context: ctx,
-            platforms: selectedPlatforms
+            platforms: selectedPlatforms,
+            selected_song: selectedIgSong
           })
         });
         const data = await res.json();
